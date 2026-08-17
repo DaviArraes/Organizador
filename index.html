@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaviOrg — Organizador Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <div>
+                    <strong>DaviOrg</strong>
+                    <span>Organizador escolar</span>
+                </div>
+            </div>
+
+            <nav>
+                <button class="nav-item active" data-view="dashboard">▦ <span>Visão geral</span></button>
+                <button class="nav-item" data-view="tasks">☷ <span>Atividades</span></button>
+                <button class="nav-item" data-view="calendar">◷ <span>Calendário</span></button>
+            </nav>
+
+            <div class="sidebar-card">
+                <span>Seu progresso</span>
+                <div class="progress-ring" id="progressRing">
+                    <strong id="progressPercent">0%</strong>
+                </div>
+                <small id="progressText">0 de 0 concluídas</small>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle">☾ <span>Modo escuro</span></button>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">SEU PAINEL</p>
+                    <h1 id="pageTitle">Visão geral</h1>
+                </div>
+                <button class="primary-btn" id="openModal">＋ Nova atividade</button>
+            </header>
+
+            <section id="dashboardView" class="view active-view">
+                <div class="welcome">
+                    <div>
+                        <span class="welcome-tag">ORGANIZE. ESTUDE. CONCLUA.</span>
+                        <h2>Eai Davi,<br><em>qual o trabalho de hoje?</em></h2>
+                        <p>Boa sorte, vai precisar.</p>
+                    </div>
+                    <div class="welcome-illustration">✦</div>
+                </div>
+
+                <div class="stats">
+                    <article class="stat-card">
+                        <span>Total</span>
+                        <strong id="totalStat">0</strong>
+                        <small>atividades cadastradas</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Pendentes</span>
+                        <strong id="pendingStat">0</strong>
+                        <small>para você fazer</small>
+                    </article>
+                    <article class="stat-card warning">
+                        <span>Próximas</span>
+                        <strong id="upcomingStat">0</strong>
+                        <small>entregas em até 7 dias</small>
+                    </article>
+                    <article class="stat-card success">
+                        <span>Concluídas</span>
+                        <strong id="doneStat">0</strong>
+                        <small>atividades finalizadas</small>
+                    </article>
+                </div>
+
+                <div class="content-grid">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Próximas atividades</h3>
+                                <p>O que merece sua atenção primeiro</p>
+                            </div>
+                            <button class="text-btn" data-view-link="tasks">Ver todas →</button>
+                        </div>
+                        <div id="upcomingList" class="task-list"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Por matéria</h3>
+                                <p>Distribuição das suas atividades</p>
+                            </div>
+                        </div>
+                        <div id="subjectChart" class="subject-chart"></div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="tasksView" class="view">
+                <div class="toolbar">
+                    <div class="search-wrap">⌕ <input id="searchInput" type="search" placeholder="Buscar atividade..."></div>
+                    <select id="subjectFilter"><option value="all">Todas as matérias</option></select>
+                    <select id="typeFilter"><option value="all">Todos os tipos</option></select>
+                    <select id="statusFilter">
+                        <option value="all">Todos os status</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="completed">Concluídas</option>
+                    </select>
+                </div>
+                <div id="allTasksList" class="task-list large"></div>
+            </section>
+
+            <section id="calendarView" class="view">
+                <div class="calendar-header">
+                    <button class="icon-btn" id="prevMonth">‹</button>
+                    <h2 id="calendarTitle"></h2>
+                    <button class="icon-btn" id="nextMonth">›</button>
+                </div>
+                <div class="calendar" id="calendar"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal">
+            <button class="close-btn" id="closeModal">×</button>
+            <p class="eyebrow">NOVA ATIVIDADE</p>
+            <h2>Adicione uma tarefa</h2>
+            <form id="taskForm">
+                <div class="field full">
+                    <label for="title">Nome da atividade *</label>
+                    <input id="title" required maxlength="100" placeholder="Ex.: Trabalho de Matemática">
+                </div>
+
+                <div class="field">
+                    <label for="subject">Matéria *</label>
+                    <input id="subject" required list="subjectOptions" placeholder="Ex.: Matemática">
+                    <datalist id="subjectOptions"></datalist>
+                </div>
+
+                <div class="field">
+                    <label for="type">Tipo de atividade</label>
+                    <select id="type">
+                        <option>Exercício</option>
+                        <option>Trabalho</option>
+                        <option>Prova</option>
+                        <option>Pesquisa</option>
+                        <option>Seminário</option>
+                        <option>Projeto</option>
+                        <option>Leitura</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="startDate">Data de início</label>
+                    <input id="startDate" type="date">
+                </div>
+
+                <div class="field">
+                    <label for="endDate">Data de entrega *</label>
+                    <input id="endDate" type="date" required>
+                </div>
+
+                <div class="field full switch-field">
+                    <label class="switch-label">
+                        <input id="graded" type="checkbox">
+                        <span class="switch"></span>
+                        <span><strong>Atividade avaliativa</strong><small>Marque se valer nota.</small></span>
+                    </label>
+                </div>
+
+                <div class="field full">
+                    <label for="description">Descrição / observações</label>
+                    <textarea id="description" rows="3" maxlength="300" placeholder="Detalhes, páginas, conteúdo para estudar..."></textarea>
+                </div>
+
+                <button class="primary-btn full-btn" type="submit">Salvar atividade</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
